@@ -7,7 +7,7 @@
 <link rel="icon" href="data:," />
 <title>ضهرك هيخليك تبطل تروح حفلات قبل ما انت تبطل</title>
 <meta name="description" content="بروتوكول ضهر الرايفر في 3 خطوات، والحل النهائي: مخدة مساج شياتسو بالحرارة. الدفع عند الاستلام واسترجاع خلال 7 أيام." />
-<link rel="preload" as="image" href="assets/pillow.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="../assets/pillow.webp" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,29 +27,30 @@
       radial-gradient(560px 420px at 110% 115%, rgba(225,6,0,.10), transparent 65%),
       var(--bg);
     -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%; text-size-adjust:100%;
   }
   .screen{
     height:100dvh; max-width:640px; margin:0 auto;
     display:flex; flex-direction:column;
-    padding:10px 20px calc(12px + var(--safe));
+    padding:10px clamp(14px,4.5vw,20px) calc(12px + var(--safe));
   }
 
   /* top line */
   .top{display:flex; align-items:center; justify-content:space-between; min-height:38px}
-  .brand{font-weight:700; font-size:15px; letter-spacing:.01em}
+  .brand{font-weight:700; font-size:clamp(15px,4.2vw,17px); white-space:nowrap; letter-spacing:.01em}
   .brand i{font-style:normal; color:var(--red2)}
-  .brand span{color:var(--faint); font-weight:500; font-size:12.5px; margin-inline-start:7px}
+  .brand span{color:var(--faint); font-weight:500; font-size:clamp(12px,3.4vw,13.5px); margin-inline-start:7px}
   .ghostbtn{
-    font-family:inherit; font-size:13.5px; font-weight:600; color:var(--muted);
+    font-family:inherit; font-size:clamp(13.5px,3.8vw,15px); white-space:nowrap; font-weight:600; color:var(--muted);
     background:rgba(255,230,220,.06); border:1px solid var(--line);
-    border-radius:999px; padding:7px 16px; min-height:36px; cursor:pointer;
+    border-radius:999px; padding:9px 16px; min-height:42px; cursor:pointer;
   }
   .ghostbtn:active{background:rgba(255,230,220,.14)}
   .ghostbtn:focus-visible,.cta:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
 
   h1{
     margin:6px 0 0; text-align:center; font-weight:700;
-    font-size:clamp(25px,6.6vw,38px); line-height:1.32; letter-spacing:-.01em;
+    font-size:clamp(24px,6.8vw,36px); line-height:1.38; overflow-wrap:break-word; letter-spacing:-.01em;
     text-wrap:balance;
   }
   h1 .r{color:var(--red2)}
@@ -74,51 +75,51 @@
   .bars i.last b{background:linear-gradient(90deg,var(--red2),var(--amber))}
 
   /* caption / offer panel — fixed height so nothing jumps */
-  .panel{position:relative; height:176px; flex:0 0 auto; background:linear-gradient(160deg,rgba(255,235,225,.07),rgba(255,235,225,.02)); border:1px solid rgba(255,220,210,.10); border-radius:24px; backdrop-filter:blur(14px); padding:4px 14px; box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .cap{position:absolute; inset:0; text-align:center; padding-top:6px}
-  .cap .k{font-size:13px; font-weight:700; color:var(--red2); letter-spacing:.04em}
-  .cap .t{font-size:clamp(19px,5vw,23px); font-weight:700; line-height:1.45; margin-top:5px; text-wrap:balance}
-  .cap .s{font-size:14.5px; color:var(--muted); line-height:1.65; margin-top:5px; text-wrap:balance}
+  .panel{position:relative; height:clamp(184px,27dvh,214px); min-height:184px; flex:0 0 auto; background:linear-gradient(160deg,rgba(255,235,225,.07),rgba(255,235,225,.02)); border:1px solid rgba(255,220,210,.10); border-radius:24px; backdrop-filter:blur(14px); padding:6px clamp(14px,4vw,18px); box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .cap{position:absolute; inset:0; text-align:center; padding:10px clamp(14px,4.5vw,20px) 8px; overflow-wrap:break-word}
+  .cap .k{font-size:clamp(13px,3.7vw,14.5px); line-height:1.5; font-weight:700; color:var(--red2); letter-spacing:.04em}
+  .cap .t{font-size:clamp(20px,5.4vw,24px); font-weight:700; line-height:1.5; margin-top:5px; text-wrap:balance}
+  .cap .s{font-size:clamp(15px,4.1vw,16.5px); color:var(--muted); line-height:1.7; margin-top:5px; text-wrap:balance}
   .cap.in{animation:capin .42s cubic-bezier(.2,1.2,.3,1)}
   @keyframes capin{0%{opacity:0; transform:translateY(16px)}100%{opacity:1; transform:none}}
 
   .offer{
-    position:absolute; inset:0; text-align:center; padding-top:2px;
+    position:absolute; inset:0; text-align:center; padding:8px clamp(12px,4vw,18px); overflow-wrap:break-word;
     opacity:0; transform:translateY(18px); pointer-events:none;
   }
   body.done .offer{opacity:1; transform:none; pointer-events:auto; transition:opacity .45s ease, transform .45s cubic-bezier(.2,1.2,.3,1)}
   body.done .cap{opacity:0; transform:translateY(-12px); transition:opacity .3s ease, transform .3s ease; pointer-events:none}
-  .offer .k{font-size:13px; font-weight:700; color:var(--amber); letter-spacing:.04em}
-  .offer .t{font-size:clamp(18.5px,5vw,22px); font-weight:700; line-height:1.5; margin-top:4px; text-wrap:balance}
+  .offer .k{font-size:clamp(13px,3.7vw,14.5px); line-height:1.5; font-weight:700; color:var(--amber); letter-spacing:.04em}
+  .offer .t{font-size:clamp(19px,5.2vw,23px); font-weight:700; line-height:1.55; margin-top:4px; text-wrap:balance}
   .offer .t .gift{color:var(--amber)}
-  .chips{display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-top:11px}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-top:10px}
   .chips span{
-    font-size:12.5px; font-weight:600; color:var(--ink);
+    font-size:clamp(12.5px,3.5vw,13.5px); line-height:1.45; font-weight:600; color:var(--ink);
     border:1px solid var(--line); background:rgba(255,230,220,.05);
-    padding:5px 11px; border-radius:999px; white-space:nowrap;
+    padding:6px 11px; border-radius:999px; white-space:normal; text-align:center;
   }
   .chips span::before{content:"✓ "; color:var(--red2); font-weight:700}
-  .fine{font-size:11.5px; color:var(--faint); margin-top:9px}
+  .fine{font-size:clamp(12px,3.3vw,13px); line-height:1.6; color:var(--faint); margin-top:8px}
 
   /* order bar — on screen from the first frame */
   .order{
-    flex:0 0 auto; display:flex; align-items:center; gap:14px;
+    flex:0 0 auto; display:flex; align-items:center; gap:clamp(9px,3vw,14px); min-width:0;
     border-top:1px solid var(--line); padding-top:13px; margin-top:2px;
   }
-  .price{line-height:1.25; white-space:nowrap}
-  .price b{font-size:26px; font-weight:700; font-variant-numeric:tabular-nums}
-  .price b small{font-size:14px; font-weight:600; color:var(--muted)}
-  .price span{display:block; font-size:12px; color:var(--muted); margin-top:1px}
+  .price{line-height:1.3; white-space:normal; flex:0 1 auto; min-width:0}
+  .price b{font-size:clamp(23px,6.4vw,27px); white-space:nowrap; font-weight:700; font-variant-numeric:tabular-nums}
+  .price b small{font-size:clamp(13px,3.7vw,15px); font-weight:600; color:var(--muted)}
+  .price span{display:block; font-size:clamp(11.5px,3.2vw,12.5px); line-height:1.45; color:var(--muted); margin-top:2px}
   .cta{
-    flex:1; display:flex; align-items:center; justify-content:center; gap:9px;
-    min-height:60px; border-radius:20px; min-height:64px; text-decoration:none;
+    flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:64px; padding:12px clamp(12px,4vw,20px); border-radius:20px; text-decoration:none; text-align:center; line-height:1.4; overflow-wrap:break-word;
     background:linear-gradient(180deg,#f5140c,var(--red) 55%,#c40500);
-    color:#fff; font-size:19px; font-weight:700;
+    color:#fff; font-size:clamp(17px,4.8vw,19.5px); font-weight:700;
     box-shadow:0 12px 34px rgba(225,6,0,.38), inset 0 1px 0 rgba(255,255,255,.25);
     position:relative; overflow:hidden;
   }
   .cta:active{transform:translateY(1px)}
-  .cta .arr{font-size:20px; line-height:1}
+  .cta .arr{font-size:20px; line-height:1; flex:0 0 auto}
   body.done .cta::after{
     content:""; position:absolute; top:0; bottom:0; width:55%;
     background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
@@ -126,11 +127,37 @@
   }
   @keyframes shine{0%{right:-60%}55%,100%{right:115%}}
 
+  @media (max-width:430px){
+    .screen{padding-inline:16px}
+    .cta{font-size:18.5px}
+  }
+  @media (max-width:390px){
+    .screen{padding-inline:14px}
+    h1{font-size:clamp(23px,6.6vw,27px)}
+    .panel{height:196px; min-height:196px}
+    .price{max-width:104px}
+    .cta{font-size:17.5px; padding-inline:12px}
+  }
+  @media (max-width:360px){
+    .screen{padding-inline:12px}
+    .brand span{display:none}
+    h1{font-size:23px; line-height:1.4}
+    .panel{height:204px; min-height:204px}
+    .cap .t{font-size:19.5px}
+    .cap .s{font-size:14.5px; line-height:1.65}
+    .offer .t{font-size:18.5px}
+    .chips{gap:6px}
+    .chips span{font-size:12px; padding:5px 9px}
+    .fine{font-size:11.5px}
+    .price{max-width:92px}
+    .price b{font-size:22px}
+    .cta{font-size:16.5px; min-height:62px; padding:10px}
+  }
   @media (max-height:640px){
     h1{font-size:clamp(21px,5.6vw,28px)}
-    .panel{height:148px}
+    .panel{height:172px; min-height:172px}
     .fine{display:none}
-    .cta{min-height:54px}
+    .cta{min-height:56px}
   }
   @media (prefers-reduced-motion:reduce){
     body.done .cta::after{animation:none}
@@ -277,7 +304,7 @@ for (var i = 0; i < 42; i++) dust.push({x:Math.random()*W, y:Math.random()*H, r:
 
 var pillow = new Image(), pillowReady = false;
 pillow.onload = function(){ pillowReady = true; if (!playing) draw(tNow); };
-pillow.src = 'assets/pillow.webp';
+pillow.src = '../assets/pillow.webp';
 
 function capsule(a,b,w,color){
   ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
