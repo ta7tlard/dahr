@@ -7,7 +7,7 @@
 <link rel="icon" href="data:," />
 <title>ضهرك هيخليك تبطل تروح حفلات قبل ما انت تبطل</title>
 <meta name="description" content="بروتوكول ضهر الرايفر في 3 خطوات، والحل النهائي: مخدة مساج شياتسو بالحرارة. الدفع عند الاستلام واسترجاع خلال 7 أيام." />
-<link rel="preload" as="image" href="assets/pillow.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="../assets/pillow.webp" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -30,9 +30,16 @@
     -webkit-text-size-adjust:100%; text-size-adjust:100%;
   }
   .screen{
-    height:100dvh; max-width:640px; margin:0 auto;
-    display:flex; flex-direction:column;
-    padding:10px clamp(14px,4.5vw,20px) calc(12px + var(--safe));
+    height:100dvh; max-height:100dvh; width:100%; max-width:640px; margin:0 auto;
+    display:flex; flex-direction:column; overflow:hidden;
+    padding:10px clamp(12px,4.5vw,20px) calc(12px + var(--safe));
+  }
+  @media (min-width:768px){
+    .screen{max-width:720px; padding:18px 28px calc(18px + var(--safe))}
+    h1{font-size:clamp(34px,4.6vw,44px)}
+  }
+  @media (min-width:1200px){
+    .screen{max-width:760px}
   }
 
   /* top line */
@@ -56,7 +63,7 @@
   h1 .r{color:var(--red2)}
 
   /* stage */
-  .stage{position:relative; flex:1 1 auto; min-height:0; margin-top:2px}
+  .stage{position:relative; flex:1 1 0; min-height:96px; margin-top:2px}
   canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   .bignum{
     position:absolute; top:2px; inset-inline-start:2px; z-index:2;
@@ -74,9 +81,10 @@
   .bars i b{position:absolute; inset:0; background:linear-gradient(90deg,var(--red),var(--red2)); transform-origin:right; transform:scaleX(0); border-radius:99px}
   .bars i.last b{background:linear-gradient(90deg,var(--red2),var(--amber))}
 
-  /* caption / offer panel — fixed height so nothing jumps */
-  .panel{position:relative; height:clamp(184px,27dvh,214px); min-height:184px; flex:0 0 auto; background:linear-gradient(160deg,rgba(255,235,225,.07),rgba(255,235,225,.02)); border:1px solid rgba(255,220,210,.10); border-radius:24px; backdrop-filter:blur(14px); padding:6px clamp(14px,4vw,18px); box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .cap{position:absolute; inset:0; text-align:center; padding:10px clamp(14px,4.5vw,20px) 8px; overflow-wrap:break-word}
+  /* caption / offer panel — sizes to its tallest layer, so chips/fine
+     print can never spill over the order button on any screen */
+  .panel{position:relative; display:grid; flex:0 1 auto; min-height:0; margin-bottom:10px; background:linear-gradient(160deg,rgba(255,235,225,.07),rgba(255,235,225,.02)); border:1px solid rgba(255,220,210,.10); border-radius:24px; backdrop-filter:blur(14px); box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .cap{grid-area:1/1; align-self:center; text-align:center; padding:12px clamp(14px,4.5vw,20px); overflow-wrap:break-word; min-width:0}
   .cap .k{font-size:clamp(13px,3.7vw,14.5px); line-height:1.5; font-weight:700; color:var(--red2); letter-spacing:.04em}
   .cap .t{font-size:clamp(20px,5.4vw,24px); font-weight:700; line-height:1.5; margin-top:5px; text-wrap:balance}
   .cap .s{font-size:clamp(15px,4.1vw,16.5px); color:var(--muted); line-height:1.7; margin-top:5px; text-wrap:balance}
@@ -84,7 +92,7 @@
   @keyframes capin{0%{opacity:0; transform:translateY(16px)}100%{opacity:1; transform:none}}
 
   .offer{
-    position:absolute; inset:0; text-align:center; padding:8px clamp(12px,4vw,18px); overflow-wrap:break-word;
+    grid-area:1/1; align-self:center; text-align:center; padding:12px clamp(12px,4vw,18px); overflow-wrap:break-word; min-width:0;
     opacity:0; transform:translateY(18px); pointer-events:none;
   }
   body.done .offer{opacity:1; transform:none; pointer-events:auto; transition:opacity .45s ease, transform .45s cubic-bezier(.2,1.2,.3,1)}
@@ -96,7 +104,7 @@
   .chips span{
     font-size:clamp(12.5px,3.5vw,13.5px); line-height:1.45; font-weight:600; color:var(--ink);
     border:1px solid var(--line); background:rgba(255,230,220,.05);
-    padding:6px 11px; border-radius:999px; white-space:normal; text-align:center;
+    padding:6px 11px; border-radius:999px; white-space:normal; text-align:center; max-width:100%;
   }
   .chips span::before{content:"✓ "; color:var(--red2); font-weight:700}
   .fine{font-size:clamp(12px,3.3vw,13px); line-height:1.6; color:var(--faint); margin-top:8px}
@@ -134,7 +142,6 @@
   @media (max-width:390px){
     .screen{padding-inline:14px}
     h1{font-size:clamp(23px,6.6vw,27px)}
-    .panel{height:196px; min-height:196px}
     .price{max-width:104px}
     .cta{font-size:17.5px; padding-inline:12px}
   }
@@ -142,22 +149,91 @@
     .screen{padding-inline:12px}
     .brand span{display:none}
     h1{font-size:23px; line-height:1.4}
-    .panel{height:204px; min-height:204px}
+    .cap{padding:10px 12px}
     .cap .t{font-size:19.5px}
     .cap .s{font-size:14.5px; line-height:1.65}
+    .offer{padding:10px 12px}
     .offer .t{font-size:18.5px}
-    .chips{gap:6px}
+    .chips{gap:6px; margin-top:8px}
     .chips span{font-size:12px; padding:5px 9px}
-    .fine{font-size:11.5px}
+    .fine{font-size:11.5px; margin-top:7px}
     .price{max-width:92px}
     .price b{font-size:22px}
     .cta{font-size:16.5px; min-height:62px; padding:10px}
   }
-  @media (max-height:640px){
+  /* 320–340px phones: everything steps down, nothing wraps into the CTA */
+  @media (max-width:340px){
+    .screen{padding:8px 10px calc(10px + var(--safe))}
+    .top{min-height:34px}
+    .brand{font-size:14px}
+    .ghostbtn{font-size:12.5px; padding:7px 12px; min-height:38px}
+    h1{font-size:20.5px; line-height:1.42; margin-top:4px}
+    .bignum{font-size:38px}
+    .bars{margin-bottom:9px}
+    .panel{border-radius:20px; margin-bottom:8px}
+    .cap{padding:9px 10px}
+    .cap .k,.offer .k{font-size:12px}
+    .cap .t{font-size:17.5px; line-height:1.45}
+    .cap .s{font-size:13.5px; line-height:1.6}
+    .offer{padding:9px 10px}
+    .offer .t{font-size:16.5px; line-height:1.5}
+    .chips{gap:5px; margin-top:7px}
+    .chips span{font-size:11px; padding:4px 8px; line-height:1.4}
+    .fine{font-size:10.5px; line-height:1.55; margin-top:6px}
+    .order{gap:8px; padding-top:10px}
+    .price{max-width:80px}
+    .price b{font-size:19px}
+    .price b small{font-size:11.5px}
+    .price span{font-size:10.5px}
+    .cta{font-size:15px; min-height:56px; padding:9px 8px; border-radius:17px; gap:5px}
+    .cta .arr{font-size:16px}
+  }
+  /* short screens / landscape phones: stage shrinks, text stays whole */
+  @media (max-height:700px){
     h1{font-size:clamp(21px,5.6vw,28px)}
-    .panel{height:172px; min-height:172px}
-    .fine{display:none}
+    .cap .s{line-height:1.6}
     .cta{min-height:56px}
+  }
+  @media (max-height:600px){
+    .screen{padding-top:6px}
+    .top{min-height:32px}
+    .ghostbtn{min-height:36px; padding:6px 13px}
+    h1{font-size:clamp(19px,5vw,24px); line-height:1.35; margin-top:2px}
+    .stage{min-height:64px}
+    .bars{margin:2px 2px 8px}
+    .panel{margin-bottom:8px; border-radius:20px}
+    .cap,.offer{padding:8px 12px}
+    .cap .t{font-size:18px; line-height:1.45; margin-top:3px}
+    .cap .s{font-size:13.5px; line-height:1.55; margin-top:3px}
+    .offer .t{font-size:17px; line-height:1.45; margin-top:2px}
+    .chips{margin-top:7px; gap:5px}
+    .chips span{font-size:11.5px; padding:4px 9px}
+    .fine{display:none}
+    .order{padding-top:9px}
+    .cta{min-height:52px}
+  }
+  @media (max-height:480px){
+    h1{font-size:18px}
+    h1 br{display:none}
+    .stage{min-height:44px}
+    .bignum{font-size:32px}
+    .cap .s{display:none}
+    .offer .k{display:none}
+    .chips span{font-size:11px}
+    .price span{display:none}
+    .cta{min-height:48px; font-size:15.5px}
+  }
+  @media (max-height:400px){
+    .top{display:none}
+    h1{font-size:16.5px; margin-top:0}
+    .stage{min-height:36px}
+    .bars{display:none}
+    .cap .k{display:none}
+    .cap .t{font-size:16px}
+    .offer .t{font-size:15.5px}
+    .chips{margin-top:5px}
+    .order{padding-top:7px}
+    .cta{min-height:44px}
   }
   @media (prefers-reduced-motion:reduce){
     body.done .cta::after{animation:none}
@@ -304,7 +380,7 @@ for (var i = 0; i < 42; i++) dust.push({x:Math.random()*W, y:Math.random()*H, r:
 
 var pillow = new Image(), pillowReady = false;
 pillow.onload = function(){ pillowReady = true; if (!playing) draw(tNow); };
-pillow.src = 'assets/pillow.webp';
+pillow.src = '../assets/pillow.webp';
 
 function capsule(a,b,w,color){
   ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
